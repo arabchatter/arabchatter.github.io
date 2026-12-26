@@ -30,7 +30,9 @@ const url=base+(g?href(g):''), title=(g?(g[0]==='voice'?'دليل الدردشة
 urls.push(url)
 save(''+(g?href(g):'index.html'),`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="${g?g[4]:'شرح تسع ألعاب جماعية ودليل الغرف الصوتية مع أمثلة عملية للودو والبلوت وجكارو والبلياردو والشطرنج وألعاب الورق.'}"><link rel="canonical" href="${url}"><meta name="theme-color" content="#104b43"><link rel="stylesheet" href="style.css"></head><body><nav><a class="brand" href="index.html">${logo} ${brand}</a><a href="index.html#games">الألعاب</a><a href="voice.html">الدردشة الصوتية</a></nav><main>${g?article(g):home+jwiSection('home')}</main><footer><b>عرب تشاتر</b><a href="index.html">الرئيسية</a><a href="#top">أعلى الصفحة ↑</a></footer></body></html>`)
 }
-save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>')
+const sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>'
+save('sitemap.xml', sitemap)
+save('sitemap-pages.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' + sitemap + '\n')
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
 import quiz from './quiz.mjs'
 function question(id){
