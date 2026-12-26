@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arabchatter.github.io/sitemap.xml
